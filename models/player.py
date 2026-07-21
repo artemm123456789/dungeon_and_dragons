@@ -40,7 +40,9 @@ class Player(Entity):
                         reverse_function=i["reverse_function"],
                         slot=i["slot"])
                     self.equipment_slots[self.equipment_slots.index(i)] = item
+                    item.activate(self)
             self.inventory = inventory_file["inventory"]
+
 
 
     def get_item(self, item):
@@ -49,12 +51,13 @@ class Player(Entity):
         else:
             if player.equipment_slots[item.slot] == 0:
                 print(f"Получено: {item.name}")
-                player.equipment_slots[item.slot] = item
+                self.equipment_slots[item.slot] = item
                 item.activate(self)
             else:
-                if player.equipment_slots[item.slot].rarity > item.rarity:
+                if player.equipment_slots[item.slot].rarity < item.rarity:
                     print(f"Заменено: {player.equipment_slots[item.slot].name} на {item.name}")
-                    player.equipment_slots[item.slot] = item
+                    self.equipment_slots[item.slot].deactivate(self)
+                    self.equipment_slots[item.slot] = item
                     item.activate(self)
                 else:
                     print(f"Вам выпал {item.name}, но слот занят {player.equipment_slots[item.slot].name}")
@@ -63,8 +66,9 @@ class Player(Entity):
 
     def remove_item(self, slot):
         item = player.equipment_slots[slot]
-        item.deactivate
+        item.deactivate()
         player.slots[slot] = 0
+        self.save_inventory()
 
 
     def update_inventory(self):
@@ -101,8 +105,4 @@ player = Player(
             attack_power=5,
             defense=2
         )
-
-
-player.save_inventory()
-
 

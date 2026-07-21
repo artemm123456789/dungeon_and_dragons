@@ -1,9 +1,45 @@
 {
-    "0": 0,
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
+    "0": {
+        "name": "Меч Героя",
+        "rarity": 4,
+        "function": "hero_sword_func",
+        "reverse_function": "hero_sword_rev_func",
+        "slot": 0
+    },
+    "1": {
+        "name": "Шлем Героя",
+        "rarity": 4,
+        "function": "hero_helmet_func",
+        "reverse_function": "hero_helmet_rev_func",
+        "slot": 1
+    },
+    "2": {
+        "name": "Доспех Героя",
+        "rarity": 4,
+        "function": "hero_armor_func",
+        "reverse_function": "hero_armor_rev_func",
+        "slot": 2
+    },
+    "3": {
+        "name": "Сапоги Героя",
+        "rarity": 4,
+        "function": "hero_boots_func",
+        "reverse_function": "hero_boots_rev_func",
+        "slot": 3
+    },
+    "4": {
+        "name": "Щит Героя",
+        "rarity": 4,
+        "function": "hero_shield_func",
+        "reverse_function": "hero_shield_rev_func",
+        "slot": 4
+    },
+    "5": {
+        "name": "Амулет Героя",
+        "rarity": 4,
+        "function": "amulet_of_hero_func",
+        "reverse_function": "amulet_of_hero_rev_func",
+        "slot": 5
+    },
     "inventory": []
 }
