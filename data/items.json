@@ -29,7 +29,5 @@
   {"name": "Амулет атаки", "rarity": 3, "function": "amulet_of_attack_func", "reverse_function": "amulet_of_attack_rev_func", "slot": 5},
   {"name": "Амулет Героя", "rarity": 4, "function": "amulet_of_hero_func", "reverse_function": "amulet_of_hero_rev_func", "slot": 5},
 
-  {"name":  "test-equip2", "rarity": 2, "function": "test_equip2_func", "reverse_function": "test_equip2_rev_func", "slot": 0},
-  {"name":  "test-equip3", "rarity": 4, "function": "test_equip3_func", "reverse_function": "test_equip3_rev_func", "slot": 1},
   {"name":  "test-item1", "rarity": 3, "function": "", "reverse_function": "", "slot": ""}
 ]
