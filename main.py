@@ -56,8 +56,8 @@ class Game:
                 if not monster.is_alive:
                     self.state.monsters.remove(monster)
                     self.state.add_message(f"💀 {monster.name} повержен!")
-                    if random.randint(1, 100) <= 20:
-                        player.get_item(item_generator.generate_random_drop_from_monster(monster.exp))
+                    if random.randint(1, 100) <= 100:
+                        player.get_item(item_generator.generate_random_item())
                 self.state.turn_counter += 1
                 return
         player.x = new_x
