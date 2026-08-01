@@ -57,7 +57,8 @@ class Game:
                     self.state.monsters.remove(monster)
                     self.state.add_message(f"💀 {monster.name} повержен!")
                     if random.randint(1, 100) <= 100:
-                        player.get_item(item_generator.generate_random_item())
+                        droped_item = item_generator.generate_random_item()
+                        self.renderer.items_on_floor.append([monster.x, monster.y, droped_item])
                 self.state.turn_counter += 1
                 return
         player.x = new_x
@@ -79,14 +80,16 @@ class Game:
                     self.move_player(-1, 0)
                 elif event.key == pygame.K_RIGHT or event.key == pygame.K_d:
                     self.move_player(1, 0)
+                elif event.key == pygame.K_UP or event.key == pygame.K_e:
+                    self.state.player.pick_up_item(self.renderer.items_on_floor)
                 elif event.key == pygame.K_SPACE:
                     self.state.add_message("⏳ Ожидание...")
                     self.state.turn_counter += 1
 
     def run(self):
         while self.running:
-            self.handle_events()
             self.renderer.render()  # Отрисовка
+            self.handle_events()
             pygame.display.flip()
             self.clock.tick(30)  # 30 FPS
         pygame.quit()
@@ -94,4 +97,6 @@ class Game:
 
 
 if __name__ == "__main__":
+    items_on_floor = []
     Game().run()
+

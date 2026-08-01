@@ -17,3 +17,4 @@ class GameState:
         self.message_log.append(msg)
         if len(self.message_log) > 50:
             self.message_log.pop(0)
+

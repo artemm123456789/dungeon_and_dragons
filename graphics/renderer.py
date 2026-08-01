@@ -2,11 +2,15 @@ import pygame
 from dungeon_and_dragons.graphics.colors import COLORS
 from dungeon_and_dragons.models.entity import Entity
 
+
+
 class Renderer:
     def __init__(self, screen, game_state):
         self.screen = screen
         self.state = game_state
         self.tile_size = 20  # Размер одного тайла в пикселях
+        self.items_on_floor = []
+
 
     def update_fog_of_war(self):
         dungeon = self.state.dungeon
@@ -73,6 +77,15 @@ class Renderer:
             y = player.y * self.tile_size + self.tile_size // 2
             radius = self.tile_size // 2
             pygame.draw.circle(self.screen, COLORS['player'], [x, y], radius)
+
+
+        for i in self.items_on_floor: # i 0 индекс - x, 1 - y, 2 - сам предмет
+            x_item = i[0] * self.tile_size + self.tile_size // 2
+            y_item = i[1] * self.tile_size + self.tile_size // 2
+            pygame.draw.circle(self.screen, (0, 0, 0), [x_item, y_item], 15)
+
+
+
 
 
 
